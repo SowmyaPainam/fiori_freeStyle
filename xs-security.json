@@ -1,0 +1,39 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin"
+    },
+    {
+      "name": "$XSAPPNAME.Approver",
+      "description": "Approver"
+    },
+    {
+      "name": "$XSAPPNAME.Audit",
+      "description": "Audit"
+    },
+    {
+      "name": "$XSAPPNAME.StockClerk",
+      "description": "StockClerk Role"
+    },
+    {
+      "name": "$XSAPPNAME.Buyer",
+      "description": "Buyer Role"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Admin",
+        "$XSAPPNAME.Approver",
+        "$XSAPPNAME.Audit",
+        "$XSAPPNAME.StockClerk",
+        "$XSAPPNAME.Buyer"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

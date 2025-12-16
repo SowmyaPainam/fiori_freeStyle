@@ -4,8 +4,12 @@
   "description": "A simple CAP project.",
   "dependencies": {
     "@cap-js/hana": "^2",
+    "@sap/approuter": "^20.8.5",
     "@sap/cds": "^9",
-    "express": "^4"
+    "@sap/ux-ui5-tooling": "^1.20.0",
+    "@ui5/cli": "^4.0.38",
+    "express": "^4",
+    "@sap/xssec": "^4"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
@@ -21,7 +25,8 @@
     "watch-gcr": "cds watch --open gcr/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-aud": "cds watch --open aud/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-auds": "cds watch --open auds/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-project1": "cds watch --open project1/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-project1": "cds watch --open project1/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-project2": "cds watch --open project2/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "workspaces": [
@@ -36,7 +41,8 @@
     "app/gcr",
     "app/aud",
     "app/aud",
-    "app/auds"
+    "app/auds",
+    "app/project2"
   ],
   "cds": {
     "requires": {
@@ -45,8 +51,15 @@
       },
       "[production]": {
         "db": {
-          "kind": "hana"
-        }
+          "kind": "mocked",
+          "users" : {
+            "sowmyapaianm7@gmail.com" : {
+              "password" : "Sowmya@123",
+              "roles": "Admin"
+            }
+          }
+        },
+        "auth": "xsuaa"
       }
     }
   }
